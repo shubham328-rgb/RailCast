@@ -40,12 +40,12 @@
         "halt_min": 3
       },
       {
-        "code": "SA",
-        "name": "Salem Jn",
+        "code": "KPN",
+        "name": "Kuppam",
         "seq": 5,
-        "km": 335,
-        "sched_arr": "11:14",
-        "sched_dep": "11:17",
+        "km": 256,
+        "sched_arr": "10:02",
+        "sched_dep": "10:05",
         "halt_min": 3
       },
       {
@@ -53,8 +53,8 @@
         "name": "Bangarapet",
         "seq": 6,
         "km": 290,
-        "sched_arr": "10:37",
-        "sched_dep": "10:38",
+        "sched_arr": "10:36",
+        "sched_dep": "10:37",
         "halt_min": 1
       },
       {
@@ -62,8 +62,8 @@
         "name": "Krishnarajapuram",
         "seq": 7,
         "km": 345,
-        "sched_arr": "11:28",
-        "sched_dep": "11:33",
+        "sched_arr": "11:27",
+        "sched_dep": "11:32",
         "halt_min": 5
       },
       {
@@ -71,7 +71,7 @@
         "name": "KSR Bengaluru",
         "seq": 8,
         "km": 362,
-        "sched_arr": "11:48",
+        "sched_arr": "11:47",
         "sched_dep": null,
         "halt_min": 0
       }
@@ -640,12 +640,12 @@
         "halt_min": 2
       },
       {
-        "code": "SA",
-        "name": "Salem Jn",
+        "code": "KPN",
+        "name": "Kuppam",
         "seq": 5,
-        "km": 335,
-        "sched_arr": "14:32",
-        "sched_dep": "14:33",
+        "km": 256,
+        "sched_arr": "13:20",
+        "sched_dep": "13:21",
         "halt_min": 1
       },
       {
@@ -653,8 +653,8 @@
         "name": "Bangarapet",
         "seq": 6,
         "km": 290,
-        "sched_arr": "13:53",
-        "sched_dep": "13:58",
+        "sched_arr": "13:52",
+        "sched_dep": "13:57",
         "halt_min": 5
       },
       {
@@ -662,8 +662,8 @@
         "name": "Krishnarajapuram",
         "seq": 7,
         "km": 345,
-        "sched_arr": "14:48",
-        "sched_dep": "14:50",
+        "sched_arr": "14:47",
+        "sched_dep": "14:49",
         "halt_min": 2
       },
       {
@@ -671,7 +671,7 @@
         "name": "KSR Bengaluru",
         "seq": 8,
         "km": 362,
-        "sched_arr": "15:05",
+        "sched_arr": "15:04",
         "sched_dep": null,
         "halt_min": 0
       }
@@ -2353,12 +2353,12 @@
         "halt_min": 1
       },
       {
-        "code": "SA",
-        "name": "Salem Jn",
+        "code": "KPN",
+        "name": "Kuppam",
         "seq": 5,
-        "km": 335,
-        "sched_arr": "03:48",
-        "sched_dep": "03:50",
+        "km": 256,
+        "sched_arr": "02:17",
+        "sched_dep": "02:19",
         "halt_min": 2
       },
       {
@@ -2366,8 +2366,8 @@
         "name": "Bangarapet",
         "seq": 6,
         "km": 290,
-        "sched_arr": "03:00",
-        "sched_dep": "03:01",
+        "sched_arr": "02:57",
+        "sched_dep": "02:58",
         "halt_min": 1
       },
       {
@@ -2375,8 +2375,8 @@
         "name": "Krishnarajapuram",
         "seq": 7,
         "km": 345,
-        "sched_arr": "04:03",
-        "sched_dep": "04:05",
+        "sched_arr": "04:00",
+        "sched_dep": "04:02",
         "halt_min": 2
       },
       {
@@ -2384,7 +2384,7 @@
         "name": "KSR Bengaluru",
         "seq": 8,
         "km": 362,
-        "sched_arr": "04:24",
+        "sched_arr": "04:21",
         "sched_dep": null,
         "halt_min": 0
       }
@@ -2935,12 +2935,12 @@
         "halt_min": 2
       },
       {
-        "code": "SA",
-        "name": "Salem Jn",
+        "code": "KPN",
+        "name": "Kuppam",
         "seq": 5,
-        "km": 335,
-        "sched_arr": "12:26",
-        "sched_dep": "12:28",
+        "km": 256,
+        "sched_arr": "11:14",
+        "sched_dep": "11:16",
         "halt_min": 2
       },
       {
@@ -2948,8 +2948,8 @@
         "name": "Bangarapet",
         "seq": 6,
         "km": 290,
-        "sched_arr": "11:48",
-        "sched_dep": "11:50",
+        "sched_arr": "11:47",
+        "sched_dep": "11:49",
         "halt_min": 2
       },
       {
@@ -2957,8 +2957,8 @@
         "name": "Krishnarajapuram",
         "seq": 7,
         "km": 345,
-        "sched_arr": "12:40",
-        "sched_dep": "12:45",
+        "sched_arr": "12:39",
+        "sched_dep": "12:44",
         "halt_min": 5
       },
       {
@@ -2966,7 +2966,7 @@
         "name": "KSR Bengaluru",
         "seq": 8,
         "km": 362,
-        "sched_arr": "13:00",
+        "sched_arr": "12:59",
         "sched_dep": null,
         "halt_min": 0
       }

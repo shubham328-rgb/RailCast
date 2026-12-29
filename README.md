@@ -20,7 +20,7 @@ a fancier learner.
 - **The browser** does **no fitting and computes no statistics**. It loads the exported
   `model.json` and `metrics.json` and only: standardises live features, takes a dot
   product with the coefficients, applies the inverse target transform, and forms the
-  prediction interval from the exported `residual_std_error` and `xtx_inv_diag`. Every
+  prediction interval from the exported `residual_std_error` and `xtx_inv`. Every
   number on screen originates in `metrics.json`.
 
 The app still runs by **opening `index.html` with no server**.
@@ -86,19 +86,19 @@ by `ml/train.ipynb` and printed inline as it runs.
 
 | Tier | Model | Test MAE (min) | Test RMSE (min) | vs static |
 |-----:|-------|---------------:|----------------:|----------:|
-| 0 | Static schedule (today's method) | **10.21** | 13.10 | — |
-| 1 | Simple regression (current delay only) | **7.02** | 9.36 | −31.3% |
-| 2 | **Multiple regression (deployed)** | **4.28** | 5.44 | **−58.1%** |
+| 0 | Static schedule (today's method) | **9.89** | 12.68 | — |
+| 1 | Simple regression (current delay only) | **7.00** | 9.34 | −29.2% |
+| 2 | **Multiple regression (deployed)** | **4.27** | 5.42 | **−56.8%** |
 
-**Tier 2 is 58.1% better than the railway's current logic and 39.0% better than simple
+**Tier 2 is 56.8% better than the railway's current logic and 38.9% better than simple
 regression, in MAE.**
 
 Model quality (Tier 2, deployed raw-target specification):
 
-- **R² = 0.751, adjusted R² = 0.750**
-- **F = 2724** on (25, ~22.6k) df → overall significance p ≈ 0
-- **Residual standard error = 5.12 min**
-- **Observed 95% prediction-interval coverage = 94.9%** (measured on the test set — see §6)
+- **R² = 0.751, adjusted R² = 0.751**
+- **F = 2727** on (25, ~22.6k) df → overall significance p ≈ 0
+- **Residual standard error = 5.11 min**
+- **Observed 95% prediction-interval coverage = 94.7%** (measured on the test set — see §6)
 - n = 22,648 training examples / 5,960 test examples, across **39 trains**
 
 > We do **not** claim quality from R² alone. The claim that matters is **MAE in minutes
@@ -164,7 +164,7 @@ live report.
 
 The notebook fits **twice** — raw `y` and `log(y+1)` — and picks by held-out MAE rather
 than assuming. Early arrivals (negative delay) are floored at 0 before the log; predictions
-back-transform with `expm1`. **Measured:** raw won (**4.28** vs **6.19 min** MAE); `expm1`
+back-transform with `expm1`. **Measured:** raw won (**4.27** vs **6.16 min** MAE); `expm1`
 amplifies error on the long right tail (much worse log RMSE). **Deployed: raw target.** The
 app labels the deployed spec; `js/model.js` applies the matching inverse transform.
 
@@ -174,17 +174,17 @@ app labels the deployed spec; `js/model.js` applies the matching inverse transfo
 
 The **Diagnostics** view (and `ml/plots/`) show, on the held-out set: residuals-vs-fitted
 (a **funnel** → heteroscedasticity), a normal **Q-Q** (heavier right tail), the residual
-histogram, predicted-vs-actual on the 45° line, **94.9%** interval coverage, and MAE by
+histogram, predicted-vs-actual on the 45° line, **94.7%** interval coverage, and MAE by
 train type and lead time.
 
 **Prediction intervals.** Point prediction and every coefficient statistic are **pure OLS**.
 The interval starts from OLS theory, `ŷ ± z·σ·√(1 + xᵀ(XᵀX)⁻¹x)`, exported so the browser
-needs only `residual_std_error`, `xtx_inv_diag`, and `z95` — no matrix algebra. Because the
+needs only `residual_std_error`, `xtx_inv`, and `z95`. Because the
 residual plot shows σ is **not** constant, the notebook also exports a **lead-time-
 conditional residual scale** (`residual_std_by_lead`); using it honestly reflects the
-diagnosed heteroscedasticity, makes near-term intervals tighter (σ ≈ 4.5 min at 1 stop → 7.7
-at 8 stops) so the **interval visibly narrows as the train nears its destination**, and lifts
-observed coverage to 94.9%.
+diagnosed heteroscedasticity, makes near-term intervals tighter (σ ≈ 4.4 min at 1 stop → 7.1
+at 9 stops) so the **interval visibly narrows as the train nears its destination**, and lifts
+observed coverage to 94.7%.
 
 **Known weaknesses (stated, not hidden):**
 
@@ -256,7 +256,7 @@ nothing hardcoded:
   thousands, t ≈ z past the 4th decimal — noted in code)
 - R², adjusted R², F-statistic
 - **VIF** per predictor (regress each on all the others); >5 flagged
-- `xtx_inv_diag` — the diagonal of `(XᵀX)⁻¹`, exported for the browser's prediction interval
+- `xtx_inv` — the full `(XᵀX)⁻¹` matrix, exported for the browser's prediction interval
 
 ### Synthetic data generator (`data/generate.js`)
 

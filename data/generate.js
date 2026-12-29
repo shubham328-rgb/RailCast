@@ -81,7 +81,7 @@ const CORRIDORS = {
   ],
   MAS_SBC: [ // Chennai -> Bengaluru
     ['MAS','Chennai Central',0],['AJJ','Arakkonam Jn',69],['KPD','Katpadi Jn',129],
-    ['JTJ','Jolarpettai Jn',215],['SA','Salem Jn',335],['BWT','Bangarapet',290],
+    ['JTJ','Jolarpettai Jn',215],['KPN','Kuppam',256],['BWT','Bangarapet',290],
     ['KJM','Krishnarajapuram',345],['SBC','KSR Bengaluru',362]
   ],
   HWH_PURI: [ // Howrah -> Puri
@@ -121,6 +121,13 @@ const CORRIDORS = {
     ['AII','Ajmer Jn',490],['KSG','Kishangarh',515],['JP','Jaipur Jn',625]
   ]
 };
+
+// Guard: distance must increase along every corridor.
+for (const [name, pool] of Object.entries(CORRIDORS)) {
+  for (let i = 1; i < pool.length; i++) {
+    if (pool[i][2] <= pool[i-1][2]) throw new Error(`${name}: km does not increase at ${pool[i][0]}`);
+  }
+}
 
 // Roster of 39 trains: [no, name, type, corridor, startStationIdx, endIdx, depTime]
 // depTime is HH:MM at the ORIGIN of the sub-route. si<ei, ei < corridor length.
