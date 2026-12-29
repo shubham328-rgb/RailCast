@@ -123,6 +123,20 @@ OLS is the **floor, not the ceiling** — the modelling work is the feature engi
 tree ensemble would be a drop-in upgrade **on the same feature matrix** if interpretability
 were traded away.
 
+**Measured, not assumed.** Section 17 of the notebook compares models on the same predictors, using four
+date-ordered folds of the training days:
+
+| Model | Mean CV MAE (min) |
+|---|---|
+| Gradient Boosting | 4.77 |
+| Random Forest | 4.86 |
+| **Multiple linear regression** | **5.02** |
+| Ridge | 5.03 |
+
+Gradient boosting is about 5% more accurate. We keep linear regression because every estimate can be explained.
+Errors here are higher than on the test set mainly because the second fold predicts the first monsoon days
+without having seen any.
+
 **"Isn't it non-linear?"** OLS is linear *in the parameters*, not the variables. The
 specification includes `delay_squared` (saturation), `sqrt_km_remaining` (sub-linear
 accumulation), and two interaction terms. We also fitted a **log-transformed target** and
